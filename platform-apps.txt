@@ -1,0 +1,13 @@
+# Apps of other platforms from openSUSE Tumbleweed, to show that they run on Nemo too. One package per line.
+# They need much space: kclock alone pulls in 107 packages (KDE Frameworks), gnome-calculator 17 (GTK 4).
+# Kirigami (KDE)
+kclock
+kweather
+kalk
+kasts
+qrca
+# GNOME and Phosh (GTK 4, libadwaita)
+gnome-calculator
+gnome-clocks
+gnome-weather
+gnome-text-editor

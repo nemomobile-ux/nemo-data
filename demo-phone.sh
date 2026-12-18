@@ -1,11 +1,13 @@
 #!/bin/bash
-# Prepares a phone for a demo: packages, contacts, messages, calls, calendar, photos and music. Runs ON the phone as root.
+# Prepares a phone for a demo: packages, contacts, messages, calls, calendar, weather places, photos and music.
+# Runs ON the phone as root.
 # What is there already stays, so the script can run again. Start it from the computer with run-on-phone.sh.
-# Usage: demo-phone.sh USER [STEP...]     Steps: packages contacts calendar photos music (default: all)
+# Usage: demo-phone.sh USER [STEP...]
+# Steps: packages platform-apps contacts calendar weather photos music (default: all)
 cd "$(dirname "$(realpath "$0")")" || exit 1 #"
 user=$1
 shift
-steps=${*:-packages contacts calendar photos music}
+steps=${*:-packages platform-apps contacts calendar weather photos music}
 uid=$(id -u "$user") || exit 1
 home=$(getent passwd "$user" | cut -d: -f6)
 apps_repo=https://download.opensuse.org/repositories/devel:/NemoMobile:/sailfishos-apps/openSUSE_Tumbleweed/
@@ -32,17 +34,53 @@ function download {
     fi
 }
 
-function packages {
-    if ! zypper lr sailfishos-apps > /dev/null 2>&1 \
-            && curl --fail --silent --head --location --output /dev/null "${apps_repo}repodata/repomd.xml"; then
-        zypper --non-interactive addrepo --refresh "$apps_repo" sailfishos-apps
-        zypper --non-interactive --gpg-auto-import-keys refresh sailfishos-apps
-    fi
-    for package in $(grep -v "^#" packages.txt); do
+# install PACKAGE...: each one alone, so that one that fails (not found, disk full) does not stop the others
+function install {
+    local package
+    for package in "$@"; do
         if ! rpm -q "$package" > /dev/null; then
             zypper --non-interactive install --no-recommends "$package" || failed="$failed $package"
         fi
     done
+}
+
+# repo_alias URL_PART: the alias of the repository whose URL contains URL_PART, whatever it is called
+function repo_alias {
+    zypper lr -u | grep -F "$1" | cut -d"|" -f2 | tr -d " "
+}
+
+# repo_apps ALIAS [NAME]: the packages of a repository, without development, debug and test packages; NAME is a search
+# pattern such as "glacier-*"
+function repo_apps {
+    zypper --non-interactive --no-refresh search --repo "$1" --type package $2 \
+        | awk -F"|" 'NF >= 4 && $2 !~ /^ *Name *$/ {gsub(/ /, "", $2); print $2}' \
+        | grep -v -E -- "-(devel|debuginfo|debugsource|tests?)$"
+}
+
+# Every Glacier app of devel:NemoMobile, every app of the Sailfish OS apps repository (added when missing), and
+# packages.txt
+function packages {
+    local alias
+    alias=$(repo_alias "/NemoMobile/openSUSE")
+    if [ -n "$alias" ]; then
+        install $(repo_apps "$alias" "glacier-*")
+    fi
+    alias=$(repo_alias "NemoMobile:/sailfishos-apps/")
+    if [ -z "$alias" ] \
+            && curl --fail --silent --head --location --output /dev/null "${apps_repo}repodata/repomd.xml"; then
+        alias=sailfishos-apps
+        zypper --non-interactive addrepo --refresh "$apps_repo" "$alias"
+    fi
+    if [ -n "$alias" ]; then
+        zypper --non-interactive --gpg-auto-import-keys refresh "$alias"
+        install $(repo_apps "$alias")
+    fi
+    install $(grep -v "^#" packages.txt)
+}
+
+# Apps of other platforms (Kirigami, GNOME, Phosh), to show that they run too
+function platform-apps {
+    install $(grep -v "^#" platform-apps.txt)
 }
 
 function contacts {
@@ -108,15 +146,39 @@ function calendar {
     echo "events: $(grep -c "^BEGIN:VEVENT" "$file")"
 }
 
+# The cities of the calendar events. QSettings stores the JSON list with escaped quotes: cities=[\"Brno\"]. Other
+# settings and the selected city stay; Prague is selected only when no city is.
+function weather {
+    local config=$home/.config/NemoMobile/glacier-weather.conf
+    if grep -q "^cities=.*Prague" "$config" 2> /dev/null; then
+        echo "Weather has the demo cities already"
+        return
+    fi
+    if pgrep -u "$user" -x glacier-weather > /dev/null; then
+        echo "Close Weather first: it would overwrite the cities"
+        failed="$failed weather"
+        return
+    fi
+    as_user mkdir -p "$(dirname "$config")"
+    if ! grep -q "^\[General\]" "$config" 2> /dev/null; then
+        printf '[General]\n' >> "$config"
+    fi
+    # ENVIRON, not awk -v: -v would turn the \" into "
+    CITIES='cities=[\"Prague\",\"Brno\",\"Vienna\",\"Paris\",\"London\",\"New York\",\"Auckland\"]' \
+        awk '/^cities=/ {next} {print} /^\[General\]$/ {print ENVIRON["CITIES"]}' "$config" > "$config.new"
+    if ! grep -q "^selectedCity=." "$config.new"; then
+        sed -i '/^selectedCity=/d; /^\[General\]$/a selectedCity=Prague' "$config.new"
+    fi
+    mv "$config.new" "$config"
+    chown "$user:" "$config"
+    grep -E "^(cities|selectedCity)=" "$config"
+}
+
 function photos {
     local folder=$home/Pictures/Demo
     as_user mkdir -p "$folder"
-    rm -f "$folder/CREDITS.txt"
-    while IFS="|" read -r name author license; do
-        download "https://commons.wikimedia.org/wiki/Special:FilePath/$name?width=1920" "$folder/$name"
-        echo "$name: $author, $license, https://commons.wikimedia.org/wiki/File:$name" >> "$folder/CREDITS.txt"
-    done < <(grep -v "^#" photos.txt)
-    chown "$user:" "$folder/CREDITS.txt"
+    cp photos/* "$folder/"
+    chown "$user:" "$folder"/*
     echo "photos: $(find "$folder" -name "*.jp*g" | wc -l)"
 }
 
@@ -135,7 +197,7 @@ function music {
 for step in $steps; do
     echo "== $step"
     case $step in
-        packages | contacts | calendar | photos | music) $step ;;
+        packages | platform-apps | contacts | calendar | weather | photos | music) $step ;;
         *) echo "Unknown step: $step"; exit 1 ;;
     esac
 done

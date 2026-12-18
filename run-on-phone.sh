@@ -8,5 +8,5 @@ user=$2
 shift 2
 
 ssh "root@$host" mkdir -p /var/tmp/demo-phone
-scp ./*.txt demo-phone.sh test-data.sh addressbook-demo.vcf "root@$host:/var/tmp/demo-phone/"
+scp -r ./*.txt demo-phone.sh test-data.sh addressbook-demo.vcf photos "root@$host:/var/tmp/demo-phone/"
 ssh "root@$host" bash /var/tmp/demo-phone/demo-phone.sh "$user" "$@"
