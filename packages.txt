@@ -1,0 +1,11 @@
+# One package per line. A package that no repository has is reported and skipped.
+kremnium
+calindori
+nemo-qml-plugin-contacts-qt6-tools
+libcommhistory-qt6-tools
+harbour-meecalc
+harbour-sudoku
+harbour-ostos
+harbour-wordle
+harbour-counter
+harbour-budgetbook
