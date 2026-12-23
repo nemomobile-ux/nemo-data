@@ -28,6 +28,8 @@ already stays, so the script can run again.
   openSUSE Tumbleweed), to show that they run on Nemo too. They need much space.
 - `contacts`: imports the 30 contacts of `addressbook-demo.vcf` with `test-data.sh`. It needs
   `nemo-qml-plugin-contacts-qt6-tools`.
+  The phone numbers come from ranges reserved for films and examples (UK, US, Canada, Australia, Ireland, France,
+  Sweden); `check-numbers.py` checks them and the numbers in `commhistory-demo.json`.
 - `messages`: imports the conversations and calls of `commhistory-demo.json` with the demo contacts
   (`commhistory-tool import-json`). The dates move so that 2026-01-10 becomes today, or yesterday before 8:00: keep
   the events of that day before 8:00. It needs `libcommhistory-qt6-tools`. Nothing is imported when the user has
