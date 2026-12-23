@@ -86,6 +86,7 @@ function platform-apps {
 
 function contacts {
     local check
+    install nemo-qml-plugin-contacts-qt6-tools
     check=$(as_user mktemp /tmp/demo-contacts.XXXXXX)
     as_user vcardconverter --export "$check" > /dev/null 2>&1
     if grep -q "^FN:Aisha Rahman" "$check"; then
@@ -100,6 +101,7 @@ function contacts {
 # yesterday before 8:00, so that no event lies in the future.
 function messages {
     local day=20260110
+    install libcommhistory-qt6-tools
     if [ -n "$(as_user commhistory-tool listgroups 2> /dev/null)$(as_user commhistory-tool listcalls 2> /dev/null)" ]
     then
         echo "There are messages or calls already"
@@ -126,25 +128,13 @@ function event {
         "DTSTART:${day}T${2}00" "DTEND:${day}T${3}00" "LOCATION:$5" "GEO:$6;$7" "END:VEVENT"
 }
 
+# The events of this week in calendar-demo.ics. Calindori gets them when its calendar is empty, Glacier's calendar
+# (mkcal) every time: an event with the same UID replaces the old one, so a second run in the same week adds nothing.
 function calendar {
     local config=$home/.config/calindorirc
+    local ics=$PWD/calendar-demo.ics
     local file
-    file=$(sed -n '/^\[personal\]/,/^\[/s/^file=//p' "$config" 2> /dev/null)
-    if grep -q "^BEGIN:VEVENT" "$file" 2> /dev/null; then
-        echo "The calendar has events already"
-        return
-    fi
-    if pgrep -u "$user" -x calindori > /dev/null; then
-        echo "Close the calendar first: it would overwrite the new events"
-        failed="$failed calendar"
-        return
-    fi
-    if [ -z "$file" ]; then
-        file=$home/.local/share/calindori/calindori_personal.ics
-        as_user mkdir -p "$(dirname "$file")" "$home/.config"
-        printf '[general]\nactiveCalendar=personal\ncalendars=personal\n\n[personal]\nfile=%s\n' "$file" > "$config"
-        chown "$user:" "$config"
-    fi
+    install qt6-declarative-tools
     {
         printf '%s\r\n' "BEGIN:VCALENDAR" "PRODID:-//Nemo Mobile//demo-phone//EN" "VERSION:2.0"
         event today 0930 1000 "Stand-up meeting" "Old Town Square\\, Prague" 50.0875 14.4213
@@ -160,9 +150,31 @@ function calendar {
         event 9 1000 1200 "Meeting with the Auckland team" "Sky Tower\\, Auckland" -36.8485 174.7622
         event 11 1400 1600 "Product launch" "Musée d'Orsay\\, Paris" 48.8600 2.3266
         printf '%s\r\n' "END:VCALENDAR"
-    } > "$file"
+    } > "$ics"
+    echo "events: $(grep -c "^BEGIN:VEVENT" "$ics")"
+
+    as_user env QT_QPA_PLATFORM=offscreen QT_FORCE_STDERR_LOGGING=1 qml6 import-ics.qml -- "$ics" \
+        || failed="$failed calendar-mkcal"
+
+    file=$(sed -n '/^\[personal\]/,/^\[/s/^file=//p' "$config" 2> /dev/null)
+    if grep -q "^BEGIN:VEVENT" "$file" 2> /dev/null; then
+        echo "Calindori has events already"
+        return
+    fi
+    if pgrep -u "$user" -x calindori > /dev/null; then
+        echo "Close Calindori first: it would overwrite the new events"
+        failed="$failed calendar-calindori"
+        return
+    fi
+    if [ -z "$file" ]; then
+        file=$home/.local/share/calindori/calindori_personal.ics
+        as_user mkdir -p "$(dirname "$file")" "$home/.config"
+        printf '[general]\nactiveCalendar=personal\ncalendars=personal\n\n[personal]\nfile=%s\n' "$file" > "$config"
+        chown "$user:" "$config"
+    fi
+    cp "$ics" "$file"
     chown "$user:" "$file"
-    echo "events: $(grep -c "^BEGIN:VEVENT" "$file")"
+    echo "Calindori: $file"
 }
 
 # The cities of the calendar events. QSettings stores the JSON list with escaped quotes: cities=[\"Brno\"]. Other

@@ -26,16 +26,20 @@ already stays, so the script can run again.
   that fails is reported, and the others are still installed.
 - `platform-apps`: installs the apps of other platforms in `platform-apps.txt` (Kirigami, GNOME and Phosh apps from
   openSUSE Tumbleweed), to show that they run on Nemo too. They need much space.
-- `contacts`: imports the 30 contacts of `addressbook-demo.vcf` with `test-data.sh`. It needs
-  `nemo-qml-plugin-contacts-qt6-tools`.
+- `contacts`: imports the 30 contacts of `addressbook-demo.vcf` with `test-data.sh`. It installs
+  `nemo-qml-plugin-contacts-qt6-tools` when missing.
   The phone numbers come from ranges reserved for films and examples (UK, US, Canada, Australia, Ireland, France,
   Sweden); `check-numbers.py` checks them and the numbers in `commhistory-demo.json`.
 - `messages`: imports the conversations and calls of `commhistory-demo.json` with the demo contacts
   (`commhistory-tool import-json`). The dates move so that 2026-01-10 becomes today, or yesterday before 8:00: keep
-  the events of that day before 8:00. It needs `libcommhistory-qt6-tools`. Nothing is imported when the user has
-  messages or calls already. To remove them again, run `commhistory-tool deleteall -groups -calls` as the user.
-- `calendar`: adds events on every weekday of the current week to the Calindori calendar, with places in several
-  cities. Close Calindori first.
+  the events of that day before 8:00. It installs `libcommhistory-qt6-tools` when missing. Nothing is imported when
+  the user has messages or calls already. To remove them again, run `commhistory-tool deleteall -groups -calls` as the
+  user.
+- `calendar`: adds events on every weekday of the current week, with places in several cities, to the calendar of
+  Glacier (mkcal, the default notebook) and to the Calindori calendar. `import-ics.qml` imports them into mkcal with
+  `qml6` from `qt6-declarative-tools`, which the step installs when missing. An event with the same UID replaces the
+  old one, so a second run in the same week adds nothing; a run in another week adds the events of that week.
+  Calindori gets the events only when its calendar is empty. Close Calindori first.
 - `weather`: adds the cities of the calendar events to Weather (Prague, Brno, Vienna, Paris, London, New York,
   Auckland). Close Weather first.
 - `photos`: copies the pictures in `photos/` to `~/Pictures/Demo`.

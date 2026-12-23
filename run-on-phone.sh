@@ -8,6 +8,6 @@ user=$2
 shift 2
 
 ssh "root@$host" mkdir -p /var/tmp/demo-phone
-scp -r ./*.txt demo-phone.sh test-data.sh addressbook-demo.vcf commhistory-demo.json photos documents videos \
-    "root@$host:/var/tmp/demo-phone/"
+scp -r ./*.txt demo-phone.sh import-ics.qml test-data.sh addressbook-demo.vcf commhistory-demo.json photos documents \
+    videos "root@$host:/var/tmp/demo-phone/"
 ssh "root@$host" bash /var/tmp/demo-phone/demo-phone.sh "$user" "$@"
