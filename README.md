@@ -1,7 +1,7 @@
 # Nemo Mobile demo data
 
 Scripts that prepare a Nemo Mobile phone for a demo or a test: packages, contacts, messages, calls, calendar events,
-photos and music. All people, messages and events are invented.
+photos, music, documents and a video. All people, messages and events are invented.
 
 ## Usage
 
@@ -13,8 +13,8 @@ From a computer that reaches the phone over SSH as root:
 
 - `PHONE`: the address of the phone, for example `192.168.2.15`.
 - `USER`: the user who gets the data, usually `nemo`.
-- `STEP`: one or more of `packages`, `platform-apps`, `contacts`, `calendar`, `weather`, `photos` and `music`.
-  Without a step, all of them run.
+- `STEP`: one or more of `packages`, `platform-apps`, `contacts`, `messages`, `calendar`, `weather`, `photos`, `music`,
+  `documents` and `videos`. Without a step, all of them run.
 
 The script copies the files to `/var/tmp/demo-phone` on the phone and runs `demo-phone.sh` there. Data that is there
 already stays, so the script can run again.
@@ -26,15 +26,26 @@ already stays, so the script can run again.
   that fails is reported, and the others are still installed.
 - `platform-apps`: installs the apps of other platforms in `platform-apps.txt` (Kirigami, GNOME and Phosh apps from
   openSUSE Tumbleweed), to show that they run on Nemo too. They need much space.
-- `contacts`: imports the 30 contacts of `addressbook-demo.vcf`, then adds four conversations and three calls with
-  `test-data.sh`. It needs `nemo-qml-plugin-contacts-qt6-tools` and `libcommhistory-qt6-tools`. To remove the messages
-  and calls again, run `commhistory-tool deleteall -groups` as the user.
+- `contacts`: imports the 30 contacts of `addressbook-demo.vcf` with `test-data.sh`. It needs
+  `nemo-qml-plugin-contacts-qt6-tools`.
+- `messages`: imports the conversations and calls of `commhistory-demo.json` with the demo contacts
+  (`commhistory-tool import-json`). The dates move so that 2026-01-10 becomes today, or yesterday before 8:00: keep
+  the events of that day before 8:00. It needs `libcommhistory-qt6-tools`. Nothing is imported when the user has
+  messages or calls already. To remove them again, run `commhistory-tool deleteall -groups -calls` as the user.
 - `calendar`: adds events on every weekday of the current week to the Calindori calendar, with places in several
   cities. Close Calindori first.
 - `weather`: adds the cities of the calendar events to Weather (Prague, Brno, Vienna, Paris, London, New York,
   Auckland). Close Weather first.
 - `photos`: copies the pictures in `photos/` to `~/Pictures/Demo`.
 - `music`: downloads the songs in `music.txt` from incompetech.com to `~/Music/Demo`.
+- `documents`: copies the files in `documents/` (text, Markdown, HTML, PDF) to `~/Documents/Demo`.
+- `videos`: copies the video in `videos/` to `~/Videos/Demo`.
 
 The photos come from Wikimedia Commons, 1920 pixels wide; `photos/CREDITS.txt` names the author and license of each
-one. The phone downloads the music itself and writes a `CREDITS.txt` next to it.
+one. The phone downloads the music itself and writes a `CREDITS.txt` next to it. The documents and the video were made
+for this repository and are CC0 1.0: `make-pdf.py` writes the PDF, and the video is an ffmpeg test pattern:
+
+```bash
+ffmpeg -f lavfi -i testsrc2=size=640x360:rate=25:duration=10 -f lavfi -i sine=frequency=440:duration=10 \
+    -c:v libvpx-vp9 -b:v 300k -c:a libopus -b:a 48k videos/test-pattern.webm
+```

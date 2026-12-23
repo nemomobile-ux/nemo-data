@@ -1,13 +1,14 @@
 #!/bin/bash
-# Prepares a phone for a demo: packages, contacts, messages, calls, calendar, weather places, photos and music.
+# Prepares a phone for a demo: packages, contacts, messages, calls, calendar, weather places, photos, music, documents
+# and a video.
 # Runs ON the phone as root.
 # What is there already stays, so the script can run again. Start it from the computer with run-on-phone.sh.
 # Usage: demo-phone.sh USER [STEP...]
-# Steps: packages platform-apps contacts calendar weather photos music (default: all)
+# Steps: packages platform-apps contacts messages calendar weather photos music documents videos (default: all)
 cd "$(dirname "$(realpath "$0")")" || exit 1 #"
 user=$1
 shift
-steps=${*:-packages platform-apps contacts calendar weather photos music}
+steps=${*:-packages platform-apps contacts messages calendar weather photos music documents videos}
 uid=$(id -u "$user") || exit 1
 home=$(getent passwd "$user" | cut -d: -f6)
 apps_repo=https://download.opensuse.org/repositories/devel:/NemoMobile:/sailfishos-apps/openSUSE_Tumbleweed/
@@ -93,6 +94,24 @@ function contacts {
         bash ./test-data.sh "$user" "$PWD/addressbook-demo.vcf" || failed="$failed contacts"
     fi
     rm -f "$check"
+}
+
+# Conversations and calls with the demo contacts. The dates in the file move so that 2026-01-10 becomes today, or
+# yesterday before 8:00, so that no event lies in the future.
+function messages {
+    local day=20260110
+    if [ -n "$(as_user commhistory-tool listgroups 2> /dev/null)$(as_user commhistory-tool listcalls 2> /dev/null)" ]
+    then
+        echo "There are messages or calls already"
+        return
+    fi
+    if [ "$(date +%H%M)" -lt 0800 ]; then
+        day=20260111
+    fi
+    as_user commhistory-tool import-json -relativeDate $day "$PWD/commhistory-demo.json" 2> /dev/null \
+        || failed="$failed messages"
+    echo "conversations: $(as_user commhistory-tool listgroups 2> /dev/null | grep -c "^Group")"
+    echo "calls: $(as_user commhistory-tool listcalls 2> /dev/null | grep -c "^[0-9]")"
 }
 
 # event DAY START END TITLE LOCATION LATITUDE LONGITUDE: DAY is "today" or days from the Monday of this week, so that the
@@ -182,6 +201,22 @@ function photos {
     echo "photos: $(find "$folder" -name "*.jp*g" | wc -l)"
 }
 
+function documents {
+    local folder=$home/Documents/Demo
+    as_user mkdir -p "$folder"
+    cp documents/* "$folder/"
+    chown "$user:" "$folder"/*
+    echo "documents: $(find "$folder" -type f | wc -l)"
+}
+
+function videos {
+    local folder=$home/Videos/Demo
+    as_user mkdir -p "$folder"
+    cp videos/* "$folder/"
+    chown "$user:" "$folder"/*
+    echo "videos: $(find "$folder" -name "*.webm" | wc -l)"
+}
+
 function music {
     local folder=$home/Music/Demo
     as_user mkdir -p "$folder"
@@ -197,7 +232,8 @@ function music {
 for step in $steps; do
     echo "== $step"
     case $step in
-        packages | platform-apps | contacts | calendar | weather | photos | music) $step ;;
+        packages | platform-apps | contacts | messages | calendar | weather | photos | music | documents | videos)
+            $step ;;
         *) echo "Unknown step: $step"; exit 1 ;;
     esac
 done

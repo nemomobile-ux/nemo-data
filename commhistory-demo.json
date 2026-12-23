@@ -1,0 +1,82 @@
+[
+  {"type": "sms", "to": "+2547129913596", "messages": [
+    {"direction": "in", "date": "2026-01-08T09:10:00", "text": "Hi! Are you coming to the workshop on Saturday?"},
+    {"direction": "out", "date": "2026-01-08T09:30:00", "text": "Yes, I'll be there at ten."},
+    {"direction": "in", "date": "2026-01-08T09:35:00", "text": "Great, bring your PinePhone 📱"}
+  ]},
+  {"type": "sms", "to": "+4477009304498", "messages": [
+    {"direction": "in", "date": "2026-01-09T07:05:00", "text": "The package is at the reception."},
+    {"direction": "out", "date": "2026-01-09T07:15:00", "text": "Thank you, I'll pick it up this afternoon."},
+    {"direction": "in", "date": "2026-01-09T10:20:00", "text": "Can we have a call next week about the roadmap?"},
+    {"direction": "out", "date": "2026-01-09T10:24:00", "text": "Sure, I've put it in the calendar."}
+  ]},
+  {"type": "sms", "to": "+38591203849", "messages": [
+    {"direction": "out", "date": "2026-01-09T21:40:00", "text": "Příliš žluťoučký kůň úpěl ďábelské ódy."},
+    {"direction": "in", "date": "2026-01-09T21:50:00", "text": "That is a long message to test how the bubble wraps its text. It has several sentences, some of them short. Others go on for a while, so that the text needs at least four lines on a narrow screen."}
+  ]},
+  {"type": "sms", "to": "+3937432938", "messages": [
+    {"direction": "in", "date": "2026-01-09T08:40:00", "text": "Can we move the release planning to 12:30?"},
+    {"direction": "out", "date": "2026-01-09T08:42:00", "text": "Sure. Café Savoy?"},
+    {"direction": "in", "date": "2026-01-09T08:43:00", "text": "Yes, see you there."}
+  ]},
+  {"type": "sms", "to": "+46704954299", "messages": [
+    {"direction": "in", "date": "2026-01-07T18:02:00", "text": "I bought the train tickets to Vienna. The train leaves Brno at 7:00."},
+    {"direction": "out", "date": "2026-01-07T18:10:00", "text": "Thanks! I'll be at the station at quarter to seven."},
+    {"direction": "in", "date": "2026-01-07T18:11:00", "text": "Perfect. Coffee is on me."}
+  ]},
+  {"type": "sms", "to": "+3365463751", "messages": [
+    {"direction": "in", "date": "2026-01-06T15:30:00", "text": "The mockups for the design review are in the shared folder."},
+    {"direction": "out", "date": "2026-01-06T16:05:00", "text": "Great, I'll look at them tonight."},
+    {"direction": "in", "date": "2026-01-06T16:06:00", "text": "Merci !"}
+  ]},
+  {"type": "sms", "to": "+14159504107", "messages": [
+    {"direction": "in", "date": "2026-01-05T19:20:00", "text": "Is your talk at the conference confirmed?"},
+    {"direction": "out", "date": "2026-01-05T19:45:00", "text": "Yes, Wednesday at eleven, room B."},
+    {"direction": "in", "date": "2026-01-05T19:46:00", "text": "Cool, see you at the Javits Center."}
+  ]},
+  {"type": "sms", "to": "+91806786700", "messages": [
+    {"direction": "in", "date": "2026-01-10T07:40:00", "text": "Running ten minutes late, sorry!", "unread": true}
+  ]},
+  {"type": "sms", "to": "+353877179542", "messages": [
+    {"direction": "in", "date": "2026-01-10T07:50:00", "text": "Call me when you have a minute.", "unread": true}
+  ]},
+
+  {"type": "call", "to": "+353877179542", "events": [
+    {"direction": "in", "date": "2026-01-10T07:48:00", "missed": true}
+  ]},
+  {"type": "call", "to": "+2547129913596", "events": [
+    {"direction": "out", "date": "2026-01-09T18:20:00", "endDate": "2026-01-09T18:24:30"}
+  ]},
+  {"type": "call", "to": "+4477009304498", "events": [
+    {"direction": "in", "date": "2026-01-09T10:02:00", "endDate": "2026-01-09T10:15:10"}
+  ]},
+  {"type": "call", "to": "+3462820035", "events": [
+    {"direction": "in", "date": "2026-01-09T13:40:00", "missed": true},
+    {"direction": "out", "date": "2026-01-09T14:05:00", "endDate": "2026-01-09T14:09:20"}
+  ]},
+  {"type": "call", "to": "+52559299477", "events": [
+    {"direction": "in", "date": "2026-01-08T09:15:00", "endDate": "2026-01-08T09:16:05"}
+  ]},
+  {"type": "call", "to": "+46704954299", "events": [
+    {"direction": "out", "date": "2026-01-08T17:30:00", "endDate": "2026-01-08T17:42:40"}
+  ]},
+  {"type": "call", "to": "+861381850957", "events": [
+    {"direction": "in", "date": "2026-01-07T11:11:00", "missed": true}
+  ]},
+  {"type": "call", "to": "+14159504107", "events": [
+    {"direction": "in", "date": "2026-01-07T20:05:00", "endDate": "2026-01-07T20:35:50"}
+  ]},
+  {"type": "call", "to": "+3937432938", "events": [
+    {"direction": "out", "date": "2026-01-06T08:55:00", "endDate": "2026-01-06T08:58:15"}
+  ]},
+  {"type": "call", "to": "+81806739730", "events": [
+    {"direction": "in", "date": "2026-01-05T16:20:00", "missed": true},
+    {"direction": "in", "date": "2026-01-05T16:25:00", "missed": true}
+  ]},
+  {"type": "call", "to": "+234707217118", "events": [
+    {"direction": "in", "date": "2026-01-04T12:00:00", "endDate": "2026-01-04T12:07:45"}
+  ]},
+  {"type": "call", "to": "+16474151632", "events": [
+    {"direction": "out", "date": "2026-01-04T19:30:00", "endDate": "2026-01-04T19:31:00"}
+  ]}
+]

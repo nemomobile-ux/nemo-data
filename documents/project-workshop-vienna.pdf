@@ -1,0 +1,55 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>
+endobj
+4 0 obj
+<< /Length 1092 >>
+stream
+BT
+/F1 22 Tf 1 0 0 1 60 748 Tm (Project workshop) Tj
+/F1 12 Tf 1 0 0 1 60 726 Tm (Albertina, Vienna - Saturday 14:00 to 16:00) Tj
+/F1 12 Tf 1 0 0 1 60 704 Tm () Tj
+/F1 15 Tf 1 0 0 1 60 679 Tm (Goals) Tj
+/F1 12 Tf 1 0 0 1 60 657 Tm (- Agree on the features of the next release) Tj
+/F1 12 Tf 1 0 0 1 60 635 Tm (- Split the work between the Prague and Vienna teams) Tj
+/F1 12 Tf 1 0 0 1 60 613 Tm (- Plan the tests on real phones) Tj
+/F1 12 Tf 1 0 0 1 60 591 Tm () Tj
+/F1 15 Tf 1 0 0 1 60 566 Tm (Programme) Tj
+/F1 12 Tf 1 0 0 1 60 544 Tm (14:00  Welcome and a short demo of the phone) Tj
+/F1 12 Tf 1 0 0 1 60 522 Tm (14:20  What the users asked for) Tj
+/F1 12 Tf 1 0 0 1 60 500 Tm (14:50  Coffee break) Tj
+/F1 12 Tf 1 0 0 1 60 478 Tm (15:05  Planning in small groups) Tj
+/F1 12 Tf 1 0 0 1 60 456 Tm (15:40  Results and next steps) Tj
+/F1 12 Tf 1 0 0 1 60 434 Tm () Tj
+/F1 15 Tf 1 0 0 1 60 409 Tm (Travel) Tj
+/F1 12 Tf 1 0 0 1 60 387 Tm (The train leaves Brno main station at 7:00 and arrives in Vienna at 8:30.) Tj
+/F1 12 Tf 1 0 0 1 60 365 Tm (Helena has the tickets for the whole team.) Tj
+ET
+endstream
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+6 0 obj
+<< /Title (Project workshop) >>
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000241 00000 n 
+0000001384 00000 n 
+0000001481 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R /Info 6 0 R >>
+startxref
+1528
+%%EOF
