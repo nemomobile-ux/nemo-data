@@ -1,14 +1,16 @@
 #!/bin/bash
-# Prepares a phone for a demo: packages, contacts, messages, calls, calendar, weather places, photos, music, documents
-# and a video.
+# Prepares a phone for a demo: packages, contacts, favorites, messages, calls, calendar, alarms, notifications, browser
+# tabs, weather places, photos, music, documents and a video.
 # Runs ON the phone as root.
 # What is there already stays, so the script can run again. Start it from the computer with run-on-phone.sh.
 # Usage: demo-phone.sh USER [STEP...]
-# Steps: packages platform-apps contacts messages calendar weather photos music documents videos (default: all)
+# Steps: packages platform-apps contacts favorites messages calendar alarms notifications browser-tabs weather photos
+#        music documents videos (default: all)
 cd "$(dirname "$(realpath "$0")")" || exit 1 #"
 user=$1
 shift
-steps=${*:-packages platform-apps contacts messages calendar weather photos music documents videos}
+steps=${*:-packages platform-apps contacts favorites messages calendar alarms notifications browser-tabs weather \
+    photos music documents videos}
 uid=$(id -u "$user") || exit 1
 home=$(getent passwd "$user" | cut -d: -f6)
 apps_repo=https://download.opensuse.org/repositories/devel:/NemoMobile:/sailfishos-apps/openSUSE_Tumbleweed/
@@ -97,6 +99,12 @@ function contacts {
     rm -f "$check"
 }
 
+function favorites {
+    install qt6-declarative-tools
+    as_user env QT_QPA_PLATFORM=offscreen QT_FORCE_STDERR_LOGGING=1 qml6 demo-favorites.qml 2>&1 | grep "favorites" \
+        || failed="$failed favorites"
+}
+
 # Conversations and calls with the demo contacts. The dates in the file move so that 2026-01-10 becomes today, or
 # yesterday before 8:00, so that no event lies in the future.
 function messages {
@@ -177,6 +185,76 @@ function calendar {
     echo "Calindori: $file"
 }
 
+function alarms {
+    install qt6-declarative-tools
+    as_user env QT_QPA_PLATFORM=offscreen QT_FORCE_STDERR_LOGGING=1 qml6 demo-alarms.qml -- add 2>&1 | grep "alarm" \
+        | grep -v alarmTriggers
+}
+
+# notify REPLACES_ID APP_NAME APP_ICON SUMMARY BODY CATEGORY MINUTES_AGO: posts a notification as the apps do and
+# prints its id. An id of an earlier run is replaced, so a second run does not add more.
+function notify {
+    local timestamp
+    timestamp=$(date -u -d "-$7 min" +%Y-%m-%dT%H:%M:%SZ)
+    as_user gdbus call --session --dest org.freedesktop.Notifications --object-path /org/freedesktop/Notifications \
+        --method org.freedesktop.Notifications.Notify "'$2'" "$1" "'$3'" "'$4'" "'$5'" "@as []" \
+        "{'category': <'$6'>, 'x-nemo-timestamp': <'$timestamp'>, 'x-nemo-item-count': <1>}" -- -1 \
+        | tr -dc "0-9 " | awk '{print $NF}'
+}
+
+# A new message, a missed call and a reminder of a calendar event, with the categories of commhistoryd and
+# glacier-alarm-listener. The ids go to a file for the next run; tapping them opens nothing.
+function notifications {
+    local file=$home/.cache/nemo-demo/notifications.ids
+    local old=(0 0 0)
+    if [ -f "$file" ]; then
+        read -r -a old < "$file"
+    fi
+    as_user mkdir -p "$(dirname "$file")"
+    {
+        notify "${old[0]}" Messages icon-lock-sms "Aisha Rahman" "See you at the stand-up on the Old Town Square" \
+            x-nemo.messaging.sms 3
+        notify "${old[1]}" "Missed calls" icon-lock-missed-call "Oliver Smith" "1 missed call" x-nemo.call.missed 25
+        notify "${old[2]}" Calendar calendar "Customer presentation" "18:00, Letná Park, Prague" \
+            x-nemo.calendar.reminder 1
+    } | tr "\n" " " > "$file"
+    chown "$user:" "$file"
+    echo "notifications: $(cat "$file")"
+}
+
+# Open tabs of the browser: nemomobile.net and three well-known sites. Added when nemomobile.net is not open yet.
+function browser-tabs {
+    local config=$home/.config/NemoMobile/glacier-browser.conf
+    local size
+    if sed -n '/^\[tabs\]/,/^\[/p' "$config" 2> /dev/null | grep -q "url=https://nemomobile.net/$"; then
+        echo "The browser has the demo tabs already"
+        return
+    fi
+    if pgrep -u "$user" -x glacier-browser > /dev/null; then
+        echo "Close the browser first: it would overwrite the tabs"
+        failed="$failed browser-tabs"
+        return
+    fi
+    as_user mkdir -p "$(dirname "$config")"
+    as_user touch "$config"
+    if ! grep -q "^\[tabs\]" "$config"; then
+        printf '\n[tabs]\nsize=0\n' >> "$config"
+    fi
+    size=$(sed -n '/^\[tabs\]/,/^\[/s/^size=//p' "$config")
+    TABS=$(i=${size:-0}
+        for url in https://nemomobile.net/ https://en.wikipedia.org/wiki/Nemo_Mobile https://www.openstreetmap.org/ \
+                https://kde.org/; do
+            i=$((i + 1))
+            printf '%s\\url=%s\n%s\\title=\n%s\\icon=\n%s\\thumbPath=\n' $i "$url" $i $i $i
+        done
+        echo "size=$i") \
+        awk '/^\[/ {tabs = ($0 == "[tabs]")} tabs && /^size=/ {print ENVIRON["TABS"]; next} {print}' "$config" \
+        > "$config.new"
+    mv "$config.new" "$config"
+    chown "$user:" "$config"
+    echo "tabs: $(sed -n '/^\[tabs\]/,/^\[/s/^size=//p' "$config")"
+}
+
 # The cities of the calendar events. QSettings stores the JSON list with escaped quotes: cities=[\"Brno\"]. Other
 # settings and the selected city stay; Prague is selected only when no city is.
 function weather {
@@ -244,7 +322,8 @@ function music {
 for step in $steps; do
     echo "== $step"
     case $step in
-        packages | platform-apps | contacts | messages | calendar | weather | photos | music | documents | videos)
+        packages | platform-apps | contacts | favorites | messages | calendar | alarms | notifications | browser-tabs \
+            | weather | photos | music | documents | videos)
             $step ;;
         *) echo "Unknown step: $step"; exit 1 ;;
     esac

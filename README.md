@@ -13,8 +13,9 @@ From a computer that reaches the phone over SSH as root:
 
 - `PHONE`: the address of the phone, for example `192.168.2.15`.
 - `USER`: the user who gets the data, usually `nemo`.
-- `STEP`: one or more of `packages`, `platform-apps`, `contacts`, `messages`, `calendar`, `weather`, `photos`, `music`,
-  `documents` and `videos`. Without a step, all of them run.
+- `STEP`: one or more of `packages`, `platform-apps`, `contacts`, `favorites`, `messages`, `calendar`, `alarms`,
+  `notifications`, `browser-tabs`, `weather`, `photos`, `music`, `documents` and `videos`. Without a step, all of them
+  run.
 
 The script copies the files to `/var/tmp/demo-phone` on the phone and runs `demo-phone.sh` there. Data that is there
 already stays, so the script can run again.
@@ -30,6 +31,8 @@ already stays, so the script can run again.
   `nemo-qml-plugin-contacts-qt6-tools` when missing.
   The phone numbers come from ranges reserved for films and examples (UK, US, Canada, Australia, Ireland, France,
   Sweden); `check-numbers.py` checks them and the numbers in `commhistory-demo.json`.
+- `favorites`: marks Aisha Rahman, Mateo González, Oliver Smith and Yuki Tanaka as favorites with
+  `demo-favorites.qml`; the contact list shows them at the top. Run it after `contacts`.
 - `messages`: imports the conversations and calls of `commhistory-demo.json` with the demo contacts
   (`commhistory-tool import-json`). The dates move so that 2026-01-10 becomes today, or yesterday before 8:00: keep
   the events of that day before 8:00. It installs `libcommhistory-qt6-tools` when missing. Nothing is imported when
@@ -40,6 +43,16 @@ already stays, so the script can run again.
   `qml6` from `qt6-declarative-tools`, which the step installs when missing. An event with the same UID replaces the
   old one, so a second run in the same week adds nothing; a run in another week adds the events of that week.
   Calindori gets the events only when its calendar is empty. Close Calindori first.
+- `alarms`: adds four alarms to the clock with `demo-alarms.qml`: 6:30 on workdays, 7:45 every day, 14:15 once and a
+  disabled one at 9:30 on weekends. An alarm with the same time and days is not added again. They ring: remove them
+  with `qml6 demo-alarms.qml -- remove` as the user (`QT_QPA_PLATFORM=offscreen`).
+- `notifications`: posts a new message from Aisha Rahman, a missed call from Oliver Smith and the reminder of today's
+  customer presentation, with the categories of commhistoryd and glacier-alarm-listener, so the lock screen and the
+  notification area show them. They are only pictures: tapping them opens nothing. The ids are kept in
+  `~/.cache/nemo-demo/notifications.ids`; a second run replaces them. They stay until they are removed.
+- `browser-tabs`: opens nemomobile.net, the Wikipedia article about Nemo Mobile, OpenStreetMap and kde.org as tabs of
+  the browser, after the tabs that are open. Nothing is added when nemomobile.net is open already. Close the browser
+  first.
 - `weather`: adds the cities of the calendar events to Weather (Prague, Brno, Vienna, Paris, London, New York,
   Auckland). Close Weather first.
 - `photos`: copies the pictures in `photos/` to `~/Pictures/Demo`.
