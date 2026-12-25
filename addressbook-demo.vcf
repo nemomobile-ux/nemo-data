@@ -7,7 +7,7 @@ FN:Aisha Rahman
 ORG:BlueCore;;
 TITLE:Product Manager
 ADR;TYPE=WORK:;;56 Victoria St;Nairobi;;97091;Kenya
-URL:https://www.kiseba.co
+URL:https://www.bluecore.example
 NOTE:Fictional contact for demo/testing purposes.
 REV:2025-10-12T06:14:37Z
 X-MOZILLA-HTML:FALSE
@@ -9514,7 +9514,7 @@ PHOTO;TYPE="X-EVOLUTION-UNKNOWN";ENCODING=b:/9j/4AAQSkZJRgABAQAAAQABAAD/2wB
  /d3QM41T2lQRj4AObFUcJJLpXEwVorqg6YZxHSteS3HWwA46GNInomjmkeGM63hDjVAKeP/AC7
  KliIO6UGIAYhHVhTRKIHhBZLpdgtBSQW9+ViWbAiLCPQL/SvoZrANgLAR0cufBCQ+SxfrJpfaN
  zfSCc5BM5IjcqV2/9k=
-EMAIL;TYPE=WORK:aisha.rahman@kiseba.co
+EMAIL;TYPE=WORK:aisha.rahman@bluecore.example
 TEL;TYPE=WORK,VOICE;X-EVOLUTION-E164=7700900461,"+44":+44 7700 900461
 LABEL;TYPE=WORK:56 Victoria St\nNairobi\n97091\nKenya
 END:VCARD
@@ -9528,7 +9528,7 @@ FN:Mateo González
 ORG:Cobalt Systems;;
 TITLE:Software Engineer
 ADR;TYPE=WORK:;;123 Queen St;Madrid;;45803;Spain
-URL:https://www.ciberio.es
+URL:https://www.cobaltsystems.example
 NOTE:Fictional contact for demo/testing purposes.
 REV:2025-10-12T06:09:27Z
 X-MOZILLA-HTML:FALSE
@@ -18738,7 +18738,7 @@ PHOTO;TYPE="X-EVOLUTION-UNKNOWN";ENCODING=b:/9j/4AAQSkZJRgABAQAAAQABAAD/2wB
  ToMFcD1BuHbQAlM54Xp0RpLm6nKuOjSLylvQgTr2kEAIqBCk5QPg985dgBxeQUsVHjpuEi6hIa
  cwrZwDo0likVt05EMRAxnUAB7mmQRUpCGm6F9isd2wjsHmAF3DwMf6bpam5V0DjVgBoEZbRgU6
  /VPnfaYt1QZ6emLnp/9k=
-EMAIL;TYPE=WORK:mateo.gonzalez@ciberio.es
+EMAIL;TYPE=WORK:mateo.gonzalez@cobaltsystems.example
 TEL;TYPE=WORK,VOICE;X-EVOLUTION-E164=639982147,"+33":+33 6 39 98 21 47
 LABEL;TYPE=WORK:123 Queen St\nMadrid\n45803\nSpain
 END:VCARD
@@ -18752,7 +18752,7 @@ FN:Fatima Al-Mansouri
 ORG:Astra Labs;;
 TITLE:Data Scientist
 ADR;TYPE=WORK:;;28 King St;Dubai;;37320;UAE
-URL:https://www.alnour.ae
+URL:https://www.astralabs.example
 NOTE:Fictional contact for demo/testing purposes.
 REV:2025-10-12T06:07:32Z
 X-MOZILLA-HTML:FALSE
@@ -28390,7 +28390,7 @@ PHOTO;TYPE="X-EVOLUTION-UNKNOWN";ENCODING=b:/9j/4AAQSkZJRgABAQAAAQABAAD/2wB
  /APn5z9Q7m6Xas2T7UqtkpTYD3W87GI64VNFVb2+Z1qktnjF8f/wO6RAOzdI9pCAOx6BS9jUnv
  pdZqtAaahjiDvju1DBSnNqplVDrzWC9w4ihdBS7OoacTVApcpZEoPYLA8Dk4AOCEAdrChEA2YB
  PDAT05IPHF+VcMcZIrLdHoEqZn8Q//9k=
-EMAIL;TYPE=WORK:fatima.mansouri@alnour.ae
+EMAIL;TYPE=WORK:fatima.mansouri@astralabs.example
 TEL;TYPE=WORK,VOICE;X-EVOLUTION-E164=7700900582,"+44":+44 7700 900582
 LABEL;TYPE=WORK:28 King St\nDubai\n37320\nUAE
 END:VCARD
@@ -28404,7 +28404,7 @@ FN:Oliver Smith
 ORG:BlueCore;;
 TITLE:DevOps Engineer
 ADR;TYPE=WORK:;;174 Queen St;London;;83608;UK
-URL:https://www.northbridge.uk
+URL:https://www.bluecore.example
 NOTE:Fictional contact for demo/testing purposes.
 REV:2025-10-12T06:16:16Z
 X-MOZILLA-HTML:FALSE
@@ -37590,7 +37590,7 @@ PHOTO;TYPE="X-EVOLUTION-UNKNOWN";ENCODING=b:/9j/4AAQSkZJRgABAQAAAQABAAD/2wB
  HULxk3nMWkT4uhr+Joev4bhEH1TKqvRrHl2QO2VqMJhwJ6x0CQh5xCIRdkkr57zvcyWEGgFGBZ
  kwws3mAUpALsHxRyJAQrSDpRACkghSWXhc9KWVJj3lSAgc67+B7laAkDg1jlVUYRdOIQ2qlkxV
  AZWFAPVEzOEOKV4XD/9k=
-EMAIL;TYPE=WORK:oliver.smith@northbridge.uk
+EMAIL;TYPE=WORK:oliver.smith@bluecore.example
 TEL;TYPE=WORK,VOICE;X-EVOLUTION-E164=7700900318,"+44":+44 7700 900318
 LABEL;TYPE=WORK:174 Queen St\nLondon\n83608\nUK
 END:VCARD
@@ -37604,7 +37604,7 @@ FN:Yuki Tanaka
 ORG:Nexera;;
 TITLE:UI Designer
 ADR;TYPE=WORK:;;62 Sunset St;Tokyo;;88521;Japan
-URL:https://www.kairo.jp
+URL:https://www.nexera.example
 NOTE:Fictional contact for demo/testing purposes.
 REV:2025-10-12T06:17:13Z
 X-MOZILLA-HTML:FALSE
@@ -47164,7 +47164,7 @@ PHOTO;TYPE="X-EVOLUTION-UNKNOWN";ENCODING=b:/9j/4AAQSkZJRgABAQAAAQABAAD/2wB
  VUFIRVCaJ/wD2IXOd2bK5j2Bzi1BivPY2tq9Ok4FM6q7m2dYvWzZzNCDA0X2w9ZYTVtY7oV98R
  Caqkc1U4MAwCBQkCi1B6qOPJPOBMAnKDQATQAHJHuIGKMY6LHmqXwbXD7CgveHpxJ2gA3EDABf
  qoKQSimpyxbTqijpJMwEuKUPM4XPf/9k=
-EMAIL;TYPE=WORK:yuki.tanaka@kairo.jp
+EMAIL;TYPE=WORK:yuki.tanaka@nexera.example
 TEL;TYPE=WORK,VOICE;X-EVOLUTION-E164=491570157,"+61":+61 491 570 157
 LABEL;TYPE=WORK:62 Sunset St\nTokyo\n88521\nJapan
 END:VCARD
@@ -47178,7 +47178,7 @@ FN:Chen Wei
 ORG:Vertex Solutions;;
 TITLE:Cloud Architect
 ADR;TYPE=WORK:;;191 Queen St;Shanghai;;46294;China
-URL:https://www.longtech.cn
+URL:https://www.vertexsolutions.example
 NOTE:Fictional contact for demo/testing purposes.
 REV:2025-10-12T06:17:48Z
 X-MOZILLA-HTML:FALSE
@@ -56542,7 +56542,7 @@ PHOTO;TYPE="X-EVOLUTION-UNKNOWN";ENCODING=b:/9j/4AAQSkZJRgABAQAAAQABAAD/2wB
  FRiQFgWEQbxUOYRhskDCvsIzlBR8l6YCiJHmAEEZEUU6iwrhq48AQTyOKGDoUgCmhKIRtnJJfs
  qOBLZgFKQBTgDIHRcGoGjSwILFqZ7sOh2IF9IYUvizjk1EgMJJzAeFOBmLwe58MEECGQGT0ECf
  HUMcBApFoNgyM5Ho4brkIUpfg3VS3e2yWNYIKsZwCAqgUP//Z
-EMAIL;TYPE=WORK:chen.wei@longtech.cn
+EMAIL;TYPE=WORK:chen.wei@vertexsolutions.example
 TEL;TYPE=WORK,VOICE;X-EVOLUTION-E164=491570158,"+61":+61 491 570 158
 LABEL;TYPE=WORK:191 Queen St\nShanghai\n46294\nChina
 END:VCARD
@@ -56556,7 +56556,7 @@ FN:Sarah O'Connor
 ORG:OpenWave;;
 TITLE:Security Analyst
 ADR;TYPE=WORK:;;144 Oak St;Dublin;;83987;Ireland
-URL:https://www.emerald.ie
+URL:https://www.openwave.example
 NOTE:Fictional contact for demo/testing purposes.
 REV:2025-10-12T06:13:43Z
 X-MOZILLA-HTML:FALSE
@@ -67080,7 +67080,7 @@ PHOTO;TYPE="X-EVOLUTION-UNKNOWN";ENCODING=b:/9j/4AAQSkZJRgABAQAAAQABAAD/2wB
  6wXGJREDGwKsgeywcJXqI9cxIAEcdYr1UZ44ZAl0TpAYGhk4wSl16H7PrGjHq6L7TLA4Clt1PQ
  EI0yIm8sg9v/9k=
 LABEL;TYPE=WORK:144 Oak St\nDublin\n83987\nIreland
-EMAIL;TYPE=WORK:sarah.oconnor@emerald.ie
+EMAIL;TYPE=WORK:sarah.oconnor@openwave.example
 TEL;TYPE=WORK,VOICE;X-EVOLUTION-E164=890110274,"+353":+353 89 011 0274
 END:VCARD
 
@@ -67093,7 +67093,7 @@ FN:Raj Patel
 ORG:TechNova;;
 TITLE:Backend Developer
 ADR;TYPE=WORK:;;8 Queen St;Bengaluru;;17822;India
-URL:https://www.byteworks.in
+URL:https://www.technova.example
 NOTE:Fictional contact for demo/testing purposes.
 REV:2025-10-12T06:14:11Z
 X-MOZILLA-HTML:FALSE
@@ -76224,7 +76224,7 @@ PHOTO;TYPE="X-EVOLUTION-UNKNOWN";ENCODING=b:/9j/4AAQSkZJRgABAQAAAQABAAD/2wB
  mQLrYqmSAxDNr/+oSN4lvEDPvTvrjFYTKwQMwZO+XwmUEoyq71jTgln1sJpYK94NJAMc0x89A4
  b7UilROlGoy4Zc4jyCN0YQUqX2aXQMTELYxHcRGCBpQJiZIj0k8Hcx22YkSjb30GEOAjn/YEiG
  Osyb66V6gIHDZskAELofgFCzsz3pb//2Q==
-EMAIL;TYPE=WORK:raj.patel@byteworks.in
+EMAIL;TYPE=WORK:raj.patel@technova.example
 TEL;TYPE=WORK,VOICE;X-EVOLUTION-E164=7700900735,"+44":+44 7700 900735
 LABEL;TYPE=WORK:8 Queen St\nBengaluru\n17822\nIndia
 END:VCARD
@@ -76238,7 +76238,7 @@ FN:Lina Petrova
 ORG:Vertex Solutions;;
 TITLE:QA Engineer
 ADR;TYPE=WORK:;;144 Central St;Moscow;;52223;Russia
-URL:https://www.novanet.ru
+URL:https://www.vertexsolutions.example
 NOTE:Fictional contact for demo/testing purposes.
 REV:2025-10-12T06:14:24Z
 X-MOZILLA-HTML:FALSE
@@ -86699,7 +86699,7 @@ PHOTO;TYPE="X-EVOLUTION-UNKNOWN";ENCODING=b:/9j/4AAQSkZJRgABAQAAAQABAAD/2wB
  hVQfvgGdQrTuHYOFVgOYrrnQwOGdEgD+k4RsD2cSEQRJLRtu0PfhyoTuYQrK2lXdYJBW6A1IBx
  AXaE6TZz4UDO6GxZZkaVAsVRAHYY3VPpjBBtPJ2j2QMfQFXGEOmMrlYmyQgZSViy7hhyOAk20/
  j7lMkaOkNUIeew0FlUM4I6//9k=
-EMAIL;TYPE=WORK:lina.petrova@novanet.ru
+EMAIL;TYPE=WORK:lina.petrova@vertexsolutions.example
 TEL;TYPE=WORK,VOICE;X-EVOLUTION-E164=639985602,"+33":+33 6 39 98 56 02
 LABEL;TYPE=WORK:144 Central St\nMoscow\n52223\nRussia
 END:VCARD
@@ -86713,7 +86713,7 @@ FN:David Okafor
 ORG:Nexera;;
 TITLE:System Administrator
 ADR;TYPE=WORK:;;48 Riverside St;Lagos;;90946;Nigeria
-URL:https://www.afrilink.ng
+URL:https://www.nexera.example
 NOTE:Fictional contact for demo/testing purposes.
 REV:2025-10-12T06:13:53Z
 X-MOZILLA-HTML:FALSE
@@ -96563,7 +96563,7 @@ PHOTO;TYPE="X-EVOLUTION-UNKNOWN";ENCODING=b:/9j/4AAQSkZJRgABAQAAAQABAAD/2wB
  KgyAC9pCrTZkFxg0GwdJ7OQCZGirTDhOtw64SAOYKnhw0riUi2i8AkAEABhOieR9DOpJ6BvI1O
  nA0AcLUsEGUAHNelbyYBStlACORYBM5RoSAAB4AABx1vcY9hGyBUQDpXQHviSgUYlZiKSdo4kN
  yPXw9f//Z
-EMAIL;TYPE=WORK:david.okafor@afrilink.ng
+EMAIL;TYPE=WORK:david.okafor@nexera.example
 TEL;TYPE=WORK,VOICE;X-EVOLUTION-E164=7700900947,"+44":+44 7700 900947
 LABEL;TYPE=WORK:48 Riverside St\nLagos\n90946\nNigeria
 END:VCARD
@@ -96577,7 +96577,7 @@ FN:Helena Svensson
 ORG:BlueCore;;
 TITLE:Frontend Engineer
 ADR;TYPE=WORK:;;57 Victoria St;Stockholm;;80271;Sweden
-URL:https://www.fjord.se
+URL:https://www.bluecore.example
 NOTE:Fictional contact for demo/testing purposes.
 REV:2025-10-12T06:16:28Z
 X-MOZILLA-HTML:FALSE
@@ -107443,7 +107443,7 @@ PHOTO;TYPE="X-EVOLUTION-UNKNOWN";ENCODING=b:/9j/4AAQSkZJRgABAQAAAQABAAD/2wB
  U5/izk/FdEil6CTL9qJ1VoeBqBp2IpmxVFh8P3AQcoC4qlVF9O91X6gQpktyegBgq6S7bb24PC
  Za5fCYcA04qw8tTfPeiIiYfhM83b7ERNsc8kAQfGgb6CmBwwEQDwnHQCjFj+FiDi+WmMaJF6sR
  v/wDwPvoKKwAkQBpP/9k=
-EMAIL;TYPE=WORK:helena.svensson@fjord.se
+EMAIL;TYPE=WORK:helena.svensson@bluecore.example
 TEL;TYPE=WORK,VOICE;X-EVOLUTION-E164=701740638,"+46":+46 70 174 06 38
 LABEL;TYPE=WORK:57 Victoria St\nStockholm\n80271\nSweden
 END:VCARD
@@ -107457,7 +107457,7 @@ FN:Mateusz Nowak
 ORG:OpenWave;;
 TITLE:Embedded Engineer
 ADR;TYPE=WORK:;;198 King St;Warsaw;;45372;Poland
-URL:https://www.pronet.pl
+URL:https://www.openwave.example
 NOTE:Fictional contact for demo/testing purposes.
 REV:2025-10-12T06:13:20Z
 X-MOZILLA-HTML:FALSE
@@ -116853,7 +116853,7 @@ PHOTO;TYPE="X-EVOLUTION-UNKNOWN";ENCODING=b:/9j/4AAQSkZJRgABAQAAAQABAAD/2wB
  wHI1fMuIcqcuoQPXzkEwMI/tVSmtW0rLbkF2P/wA4aOYnpEdHdlQ0Uq3DDz0iGvjdeCquVUzVF
  V6FNJhZmAUOs7fJFF8AXMGQKvEpzZJVIhksD595NkZCKZ7hIwgIQJEkz4+KgRLe68juCg4oI6Z
  ZhOBV7OiZdgIFCShZVdEMgXTxyTuGXllAnTxnrJDaromp649RteGTQI0zr//Z
-EMAIL;TYPE=WORK:mateusz.nowak@pronet.pl
+EMAIL;TYPE=WORK:mateusz.nowak@openwave.example
 TEL;TYPE=WORK,VOICE;X-EVOLUTION-E164=639987319,"+33":+33 6 39 98 73 19
 LABEL;TYPE=WORK:198 King St\nWarsaw\n45372\nPoland
 END:VCARD
@@ -116867,7 +116867,7 @@ FN:Julia Rossi
 ORG:Astra Labs;;
 TITLE:Product Designer
 ADR;TYPE=WORK:;;138 Victoria St;Milan;;55412;Italy
-URL:https://www.belluno.it
+URL:https://www.astralabs.example
 NOTE:Fictional contact for demo/testing purposes.
 REV:2025-10-12T06:15:06Z
 X-MOZILLA-HTML:FALSE
@@ -127291,7 +127291,7 @@ PHOTO;TYPE="X-EVOLUTION-UNKNOWN";ENCODING=b:/9j/4AAQSkZJRgABAQAAAQABAAD/2wB
  hASMOuFD3/I8flgYMa10b6bXf38DemNQBoT04xeUeTeTkiWCBXCgMJ9PGFpOnoERLphHlclaPH
  zse3IsGoyhd+Mf3A/sS2JKKKBQk9DDuW5IYhOECIQFHS1ooOcshui1SlHKRIUWjiEJVlQEDdxD
  SLTBh9YR//9k=
-EMAIL;TYPE=WORK:julia.rossi@belluno.it
+EMAIL;TYPE=WORK:julia.rossi@astralabs.example
 TEL;TYPE=WORK,VOICE;X-EVOLUTION-E164=639984085,"+33":+33 6 39 98 40 85
 LABEL;TYPE=WORK:138 Victoria St\nMilan\n55412\nItaly
 END:VCARD
@@ -127305,7 +127305,7 @@ FN:Carlos Silva
 ORG:Cobalt Systems;;
 TITLE:Mobile Developer
 ADR;TYPE=WORK:;;196 Queen St;São Paulo;;42571;Brazil
-URL:https://www.bravotech.br
+URL:https://www.cobaltsystems.example
 NOTE:Fictional contact for demo/testing purposes.
 REV:2025-10-12T06:16:00Z
 X-MOZILLA-HTML:FALSE
@@ -137801,7 +137801,7 @@ PHOTO;TYPE="X-EVOLUTION-UNKNOWN";ENCODING=b:/9j/4AAQSkZJRgABAQAAAQABAAD/2wB
  2AFU1QqPvKQGSzjtGw0KcApbIoq0CO7FRcAZCBIEnezztFxdiReg010/7bpO2s3SAUCnI7Ebi0
  MGCUHvBWk48xzRMjUCSl7HERRogKFE6K1Yc0JNgMhMF6wNQSI8OZVQFDpqUtH4kYxKUB0UpONW
  MuFuq71K5jaDHdRtBMQ0NXIL5rYUdH//Z
-EMAIL;TYPE=WORK:carlos.silva@bravotech.br
+EMAIL;TYPE=WORK:carlos.silva@cobaltsystems.example
 TEL;TYPE=WORK,VOICE;X-EVOLUTION-E164=3055550147,"+1":+1 305 555 0147
 LABEL;TYPE=WORK:196 Queen St\nSão Paulo\n42571\nBrazil
 END:VCARD
@@ -137815,7 +137815,7 @@ FN:Ananya Bose
 ORG:Vertex Solutions;;
 TITLE:Researcher
 ADR;TYPE=WORK:;;88 Oak St;Kolkata;;62806;India
-URL:https://www.institute.in
+URL:https://www.vertexsolutions.example
 NOTE:Fictional contact for demo/testing purposes.
 REV:2025-10-12T06:07:53Z
 X-MOZILLA-HTML:FALSE
@@ -149213,7 +149213,7 @@ PHOTO;TYPE="X-EVOLUTION-UNKNOWN";ENCODING=b:/9j/4AAQSkZJRgABAQAAAQABAAD/2wB
  Q3dYwFHZ3UNklQpR8QCGhXpGu4kwROkAXtXHa9YMuNdJvJHVgJTfRBfsx3lFmipepsVNTBQasq
  re7SXRymkYgzNL3pE+Yk/8AgdyUaw+Ue4XTYVkkpg69L7gRSx4temDWuBC99SWWFohLIBkFeQb
  VIE6iqoIllDjvzw9FPo7DlHAjhB3XVJCtkDsoD7lO7ttePKlEToXF3mKJ0BNirRb2f//Z
-EMAIL;TYPE=WORK:ananya.bose@institute.in
+EMAIL;TYPE=WORK:ananya.bose@vertexsolutions.example
 TEL;TYPE=WORK,VOICE;X-EVOLUTION-E164=7700900206,"+44":+44 7700 900206
 LABEL;TYPE=WORK:88 Oak St\nKolkata\n62806\nIndia
 END:VCARD
@@ -149227,7 +149227,7 @@ FN:Noah Brown
 ORG:Vertex Solutions;;
 TITLE:Site Reliability Engineer
 ADR;TYPE=WORK:;;174 Oak St;San Francisco;;95339;USA
-URL:https://www.coastlabs.com
+URL:https://www.vertexsolutions.example
 NOTE:Fictional contact for demo/testing purposes.
 REV:2025-10-12T06:08:07Z
 X-MOZILLA-HTML:FALSE
@@ -160691,7 +160691,7 @@ PHOTO;TYPE="X-EVOLUTION-UNKNOWN";ENCODING=b:/9j/4AAQSkZJRgABAQAAAQABAAD/2wB
  CQ8AL2igoRgCaAHHjSPAARJCAA/wZEQUg+wC5YEzKChvGEVYSpP5Bv2BOooHYtkaXoNijCk4OH
  6+ywxwInYI20jtCqs82bNpOjC0KmWeADHjiCoyn2DT5HUHVksmTggCgx5mLOsGIyLQInhlOjYB
  vBZBgCLPk1EloyLWAE9JZoYUE2XqpQKNsW9MIeKuvS4MhpoVx8Pefv//Z
-EMAIL;TYPE=WORK:noah.brown@coastlabs.com
+EMAIL;TYPE=WORK:noah.brown@vertexsolutions.example
 TEL;TYPE=WORK,VOICE;X-EVOLUTION-E164=4155550182,"+1":+1 415 555 0182
 LABEL;TYPE=WORK:174 Oak St\nSan Francisco\n95339\nUSA
 END:VCARD
@@ -160705,7 +160705,7 @@ FN:Sofia Martínez
 ORG:Nexera;;
 TITLE:Technical Writer
 ADR;TYPE=WORK:;;190 Maple St;Mexico City;;60235;Mexico
-URL:https://www.texto.mx
+URL:https://www.nexera.example
 NOTE:Fictional contact for demo/testing purposes.
 REV:2025-10-12T06:12:58Z
 X-MOZILLA-HTML:FALSE
@@ -169973,7 +169973,7 @@ PHOTO;TYPE="X-EVOLUTION-UNKNOWN";ENCODING=b:/9j/4AAQSkZJRgABAQAAAQABAAD/2wB
  GvDesrFVYQsxKCAzhigttQMDCBJdaKIYd0OXIiNZyQLZASF7Jgwg1EAVEfW8hExOg9hYgUhyKN
  2e/yFm/Vdg02VXirUViPA544ts7BVhFkS/nsKZdJiQpCAKEg7vaETPABAAAEQMCDob40h0TZhh
  SrSl5FbYWADSDkCGxybHg2DR6Z+n/2Q==
-EMAIL;TYPE=WORK:sofia.martinez@texto.mx
+EMAIL;TYPE=WORK:sofia.martinez@nexera.example
 TEL;TYPE=WORK,VOICE;X-EVOLUTION-E164=2105550129,"+1":+1 210 555 0129
 LABEL;TYPE=WORK:190 Maple St\nMexico City\n60235\nMexico
 END:VCARD
@@ -169987,7 +169987,7 @@ FN:Omar Haddad
 ORG:Astra Labs;;
 TITLE:Database Engineer
 ADR;TYPE=WORK:;;170 Victoria St;Cairo;;27822;Egypt
-URL:https://www.nilam.eg
+URL:https://www.astralabs.example
 NOTE:Fictional contact for demo/testing purposes.
 REV:2025-10-12T06:11:33Z
 X-MOZILLA-HTML:FALSE
@@ -179290,7 +179290,7 @@ PHOTO;TYPE="X-EVOLUTION-UNKNOWN";ENCODING=b:/9j/4AAQSkZJRgABAQAAAQABAAD/2wB
  p3niYITORKonDGUISKILczxzJnZMjkQp1Xdx1zcUQoCQcWhcORz5xeIEwRRWKZx1pitM1qmgFE
  Mw5FDQbeUd03zLMLx1UFNdulnVwK8peh8oCEAEpdKO+3/2Q==
 LABEL;TYPE=WORK:170 Victoria St\nCairo\n27822\nEgypt
-EMAIL;TYPE=WORK:omar.haddad@nilam.eg
+EMAIL;TYPE=WORK:omar.haddad@astralabs.example
 TEL;TYPE=WORK,VOICE;X-EVOLUTION-E164=7700900653,"+44":+44 7700 900653
 END:VCARD
 
@@ -179303,7 +179303,7 @@ FN:Keiko Sato
 ORG:TechNova;;
 TITLE:AI Engineer
 ADR;TYPE=WORK:;;159 King St;Kyoto;;18190;Japan
-URL:https://www.neuro.jp
+URL:https://www.technova.example
 NOTE:Fictional contact for demo/testing purposes.
 REV:2025-10-12T06:15:22Z
 X-MOZILLA-HTML:FALSE
@@ -189249,7 +189249,7 @@ PHOTO;TYPE="X-EVOLUTION-UNKNOWN";ENCODING=b:/9j/4AAQSkZJRgABAQAAAQABAAD/2wB
  1+KKDHCNZ5SToQkViLDQCDAAj7SOx0ZowSDDPMcdT0kIMmnsETpRvwqhKEMqilQgACdrBTpMhx
  a2EqC12WOGinCJJcs2+2Vobz4txwu64yIGqalAOYg6V0fgFQQ/QKQ4L0imV5mMhy3cECFxKH4D
  6J5hgQpRT4OwqbgEazoSivXk0w8YUCbEIgdHTzDUUP//Z
-EMAIL;TYPE=WORK:keiko.sato@neuro.jp
+EMAIL;TYPE=WORK:keiko.sato@technova.example
 TEL;TYPE=WORK,VOICE;X-EVOLUTION-E164=491570159,"+61":+61 491 570 159
 LABEL;TYPE=WORK:159 King St\nKyoto\n18190\nJapan
 END:VCARD
@@ -189263,7 +189263,7 @@ FN:Liam Murphy
 ORG:Cobalt Systems;;
 TITLE:Kernel Developer
 ADR;TYPE=WORK:;;62 Queen St;Dublin;;32654;Ireland
-URL:https://www.coreos.ie
+URL:https://www.cobaltsystems.example
 NOTE:Fictional contact for demo/testing purposes.
 REV:2025-10-12T06:13:09Z
 X-MOZILLA-HTML:FALSE
@@ -200327,7 +200327,7 @@ PHOTO;TYPE="X-EVOLUTION-UNKNOWN";ENCODING=b:/9j/4AAQSkZJRgABAQAAAQABAAD/2wB
  YQPY/5l0hlZ7BOvLZS1UMUXAeLZJx4U1nZGPoX1TE/ty0ulYMebQuBx7SpLelquN6jaIg8+bvA
  AqZqKoKi1Kr4SfzpyDlcCIMxO3CSymAbjAIEExktzgZKQ7vRSehQRB0BdMmAzmedK8UGeMxlaB
  D4kawbQVAiVEA8IMCb9QaB0GfAsV1rnqx/kPnMWuyZ45TNCJ7/9k=
-EMAIL;TYPE=WORK:liam.murphy@coreos.ie
+EMAIL;TYPE=WORK:liam.murphy@cobaltsystems.example
 TEL;TYPE=WORK,VOICE;X-EVOLUTION-E164=890110819,"+353":+353 89 011 0819
 LABEL;TYPE=WORK:62 Queen St\nDublin\n32654\nIreland
 END:VCARD
@@ -200341,7 +200341,7 @@ FN:Maya Goldberg
 ORG:Vertex Solutions;;
 TITLE:Cloud Engineer
 ADR;TYPE=WORK:;;198 Maple St;Tel Aviv;;20408;Israel
-URL:https://www.orion.il
+URL:https://www.vertexsolutions.example
 NOTE:Fictional contact for demo/testing purposes.
 REV:2025-10-12T06:11:50Z
 X-MOZILLA-HTML:FALSE
@@ -210686,7 +210686,7 @@ PHOTO;TYPE="X-EVOLUTION-UNKNOWN";ENCODING=b:/9j/4AAQSkZJRgABAQAAAQABAAD/2wB
  SQZEnXfzxCv2D1z9E62FtQjNwoZIZD20klAmiSk2AAHUCk4AhByyCeeEnEO0TX59ObLfzP8Cov
  eg3d//9k=
 LABEL;TYPE=WORK:198 Maple St\nTel Aviv\n20408\nIsrael
-EMAIL;TYPE=WORK:maya.goldberg@orion.il
+EMAIL;TYPE=WORK:maya.goldberg@vertexsolutions.example
 TEL;TYPE=WORK,VOICE;X-EVOLUTION-E164=2125550164,"+1":+1 212 555 0164
 END:VCARD
 
@@ -210699,7 +210699,7 @@ FN:Ibrahim Khan
 ORG:Nexera;;
 TITLE:Network Engineer
 ADR;TYPE=WORK:;;103 Oak St;Islamabad;;84052;Pakistan
-URL:https://www.paknet.pk
+URL:https://www.nexera.example
 NOTE:Fictional contact for demo/testing purposes.
 REV:2025-10-12T06:12:28Z
 X-MOZILLA-HTML:FALSE
@@ -220002,7 +220002,7 @@ PHOTO;TYPE="X-EVOLUTION-UNKNOWN";ENCODING=b:/9j/4AAQSkZJRgABAQAAAQABAAD/2wB
  p3niYITORKonDGUISKILczxzJnZMjkQp1Xdx1zcUQoCQcWhcORz5xeIEwRRWKZx1pitM1qmgFE
  Mw5FDQbeUd03zLMLx1UFNdulnVwK8peh8oCEAEpdKO+3/2Q==
 LABEL;TYPE=WORK:103 Oak St\nIslamabad\n84052\nPakistan
-EMAIL;TYPE=WORK:ibrahim.khan@paknet.pk
+EMAIL;TYPE=WORK:ibrahim.khan@nexera.example
 TEL;TYPE=WORK,VOICE;X-EVOLUTION-E164=7700900874,"+44":+44 7700 900874
 END:VCARD
 
@@ -220015,7 +220015,7 @@ FN:Zoë Dubois
 ORG:Vertex Solutions;;
 TITLE:UX Researcher
 ADR;TYPE=WORK:;;44 King St;Paris;;76214;France
-URL:https://www.atelier.fr
+URL:https://www.vertexsolutions.example
 NOTE:Fictional contact for demo/testing purposes.
 REV:2025-10-12T06:09:08Z
 X-MOZILLA-HTML:FALSE
@@ -229539,7 +229539,7 @@ PHOTO;TYPE="X-EVOLUTION-UNKNOWN";ENCODING=b:/9j/4AAQSkZJRgABAQAAAQABAAD/2wB
  I8isdQmUKDdVOQK5Xaq8s0PCw3uOiyCI7zkwVoAAfio3C1igWimr0/PfL6BPuCKH6nYEYMeMA0
  kAEiUKdDDSFEz4HAAAAASPOC8+YEbGcVyJeqCqCCFaxLBZkEo6wxSpKIzibnT//2Q==
 LABEL;TYPE=WORK:44 King St\nParis\n76214\nFrance
-EMAIL;TYPE=WORK:zoe.dubois@atelier.fr
+EMAIL;TYPE=WORK:zoe.dubois@vertexsolutions.example
 TEL;TYPE=WORK,VOICE;X-EVOLUTION-E164=639980762,"+33":+33 6 39 98 07 62
 END:VCARD
 
@@ -229552,7 +229552,7 @@ FN:Anders Larsen
 ORG:Vertex Solutions;;
 TITLE:Embedded Systems
 ADR;TYPE=WORK:;;143 Sunset St;Copenhagen;;23863;Denmark
-URL:https://www.fjordtech.dk
+URL:https://www.vertexsolutions.example
 NOTE:Fictional contact for demo/testing purposes.
 REV:2025-10-12T06:11:00Z
 X-MOZILLA-HTML:FALSE
@@ -240457,7 +240457,7 @@ PHOTO;TYPE="X-EVOLUTION-UNKNOWN";ENCODING=b:/9j/4AAQSkZJRgABAQAAAQABAAD/2wB
  FTUWquCtRVUB6HG28//ABepQDubFdQwFWI2pqhSYm7tFwRA3A7juWNOdZHp0Sud843RbiswAB2
  cOoHCY8qqBMGp04ZTkvkRJOR0DerzDig6MowV76laD5FYBO6cKyuTBg1xxERPWobTXbVQrt//2
  Q==
-EMAIL;TYPE=WORK:anders.larsen@fjordtech.dk
+EMAIL;TYPE=WORK:anders.larsen@vertexsolutions.example
 TEL;TYPE=WORK,VOICE;X-EVOLUTION-E164=701740671,"+46":+46 70 174 06 71
 LABEL;TYPE=WORK:143 Sunset St\nCopenhagen\n23863\nDenmark
 END:VCARD
@@ -240471,7 +240471,7 @@ FN:Priya Sharma
 ORG:OpenWave;;
 TITLE:DevRel
 ADR;TYPE=WORK:;;172 Central St;Mumbai;;82775;India
-URL:https://www.devloop.in
+URL:https://www.openwave.example
 NOTE:Fictional contact for demo/testing purposes.
 REV:2025-10-12T06:15:43Z
 X-MOZILLA-HTML:FALSE
@@ -251341,7 +251341,7 @@ PHOTO;TYPE="X-EVOLUTION-UNKNOWN";ENCODING=b:/9j/4AAQSkZJRgABAQAAAQABAAD/2wB
  6/hWZgeq3gHGHq9MTItARAb5gixtxlqZvtNl95e6wWvbResqEC/VqA3YMok9yiJbL6fNZy5QNf
  OKpVqTmOy9WfSRuKF/Nv4QQtimompSgMioEmsQxhA/RxpGBxyTpiZGQJlr8FyDEUCKHjoAVCBF
  ysl4AGgz1Lv01z7M0CG+ShQfDxQYi88T+LMW9/wDxF9McfFy82STtj//Z
-EMAIL;TYPE=WORK:priya.sharma@devloop.in
+EMAIL;TYPE=WORK:priya.sharma@openwave.example
 TEL;TYPE=WORK,VOICE;X-EVOLUTION-E164=7700900529,"+44":+44 7700 900529
 LABEL;TYPE=WORK:172 Central St\nMumbai\n82775\nIndia
 END:VCARD
@@ -251355,7 +251355,7 @@ FN:Mateo Ribeiro
 ORG:TechNova;;
 TITLE:DevOps
 ADR;TYPE=WORK:;;171 Oak St;Lisbon;;18511;Portugal
-URL:https://www.algarve.pt
+URL:https://www.technova.example
 NOTE:Fictional contact for demo/testing purposes.
 REV:2025-10-12T06:14:50Z
 X-MOZILLA-HTML:FALSE
@@ -263038,7 +263038,7 @@ PHOTO;TYPE="X-EVOLUTION-UNKNOWN";ENCODING=b:/9j/4AAQSkZJRgABAQAAAQABAAD/2wB
  J6CDT6CI860ZUVnbAo3u9x4Vn/86Z1NCI3YHPurnHRoGylaFn5AIbRTAUU2or6LSXq9X9MIVaF
  a+4HFrEiF/scBAROiEcEhSRRAJK/pi3Z9raDgFyAOmLG0hDMBUoSR0hMBunYidG7CWpBtUlr9B
  ZCYDtqAKhjXaZ1h6crass1RpYSYpANGgAjQEV6P/9k=
-EMAIL;TYPE=WORK:mateo.ribeiro@algarve.pt
+EMAIL;TYPE=WORK:mateo.ribeiro@technova.example
 TEL;TYPE=WORK,VOICE;X-EVOLUTION-E164=639989236,"+33":+33 6 39 98 92 36
 LABEL;TYPE=WORK:171 Oak St\nLisbon\n18511\nPortugal
 END:VCARD
@@ -263052,7 +263052,7 @@ FN:Nora Kovač
 ORG:Vertex Solutions;;
 TITLE:Software Architect
 ADR;TYPE=WORK:;;145 Queen St;Zagreb;;59268;Croatia
-URL:https://www.varna.hr
+URL:https://www.vertexsolutions.example
 NOTE:Fictional contact for demo/testing purposes.
 REV:2025-10-12T06:10:31Z
 X-MOZILLA-HTML:FALSE
@@ -273654,7 +273654,7 @@ PHOTO;TYPE="X-EVOLUTION-UNKNOWN";ENCODING=b:/9j/4AAQSkZJRgABAQAAAQABAAD/2wB
  u7zFyUil5aNf/APjZr0qJwKUgYaMBp6t0KIgieInNeaZ5NmIq+BzDj/7ubNHyfE4Xw8oKQpD4x
  B4e1hcA4EABwqhydFeEj9KOOwhVAgjwBnfRNIYWRIDACHnmfDUeMlBdDayCNobYBxKAQojqe7E
  kySyhoaPW+f/Z
-EMAIL;TYPE=WORK:nora.kovac@varna.hr
+EMAIL;TYPE=WORK:nora.kovac@vertexsolutions.example
 TEL;TYPE=WORK,VOICE;X-EVOLUTION-E164=890110395,"+353":+353 89 011 0395
 LABEL;TYPE=WORK:145 Queen St\nZagreb\n59268\nCroatia
 END:VCARD
@@ -273668,7 +273668,7 @@ FN:Samuel Johnson
 ORG:Silverline;;
 TITLE:Full Stack Developer
 ADR;TYPE=WORK:;;77 Sunset St;Toronto;;64367;Canada
-URL:https://www.lakeside.ca
+URL:https://www.silverline.example
 NOTE:Fictional contact for demo/testing purposes.
 REV:2025-10-12T06:11:15Z
 X-MOZILLA-HTML:FALSE
@@ -284149,7 +284149,7 @@ PHOTO;TYPE="X-EVOLUTION-UNKNOWN";ENCODING=b:/9j/4AAQSkZJRgABAQAAAQABAAD/2wB
  RWwkZ1AlNn34wPQLRJ6yHZa1GPTFYUCzjozm1EOoVCCwAYtwVgLi3+QICDnwg0IRHRGBRD2nIk
  +9msyhRASMHVtAsVJuIE6TNwZuFshdKfpdVmV+2nBxXqDjI9gIZmBRHr/AP/Z
 LABEL;TYPE=WORK:77 Sunset St\nToronto\n64367\nCanada
-EMAIL;TYPE=WORK:samuel.johnson@lakeside.ca
+EMAIL;TYPE=WORK:samuel.johnson@silverline.example
 TEL;TYPE=WORK,VOICE;X-EVOLUTION-E164=6475550113,"+1":+1 647 555 0113
 END:VCARD
 
@@ -284162,7 +284162,7 @@ FN:Ari Levin
 ORG:Silverline;;
 TITLE:Security Researcher
 ADR;TYPE=WORK:;;87 Maple St;Melbourne;;84390;Australia
-URL:https://www.downunder.au
+URL:https://www.silverline.example
 NOTE:Fictional contact for demo/testing purposes.
 REV:2025-10-12T06:12:43Z
 X-MOZILLA-HTML:FALSE
@@ -293967,7 +293967,7 @@ PHOTO;TYPE="X-EVOLUTION-UNKNOWN";ENCODING=b:/9j/4AAQSkZJRgABAQAAAQABAAD/2wB
  4kRWtp3XQ5QzVF09S36gOb5hv8A+HTgb2+bDALjEcbaegUeRMxaNRfM4WdFAKSCR2WPP17KnYU
  AaDUTviVVSbohTZSCOA0yn0RYmH3g5GSVAXvCkkzsULMlokMsSJXmj2dK399LDcyWR3yRjXf/2
  Q==
-EMAIL;TYPE=WORK:ari.levin@downunder.au
+EMAIL;TYPE=WORK:ari.levin@silverline.example
 TEL;TYPE=WORK,VOICE;X-EVOLUTION-E164=491570156,"+61":+61 491 570 156
 LABEL;TYPE=WORK:87 Maple St\nMelbourne\n84390\nAustralia
 END:VCARD
@@ -293981,7 +293981,7 @@ FN:Farah Ibrahim
 ORG:Silverline;;
 TITLE:Product Owner
 ADR;TYPE=WORK:;;39 Maple St;Amman;;90449;Jordan
-URL:https://www.jordanit.jo
+URL:https://www.silverline.example
 NOTE:Fictional contact for demo/testing purposes.
 REV:2025-10-12T06:10:12Z
 X-MOZILLA-HTML:FALSE
@@ -303345,7 +303345,7 @@ PHOTO;TYPE="X-EVOLUTION-UNKNOWN";ENCODING=b:/9j/4AAQSkZJRgABAQAAAQABAAD/2wB
  FRiQFgWEQbxUOYRhskDCvsIzlBR8l6YCiJHmAEEZEUU6iwrhq48AQTyOKGDoUgCmhKIRtnJJfs
  qOBLZgFKQBTgDIHRcGoGjSwILFqZ7sOh2IF9IYUvizjk1EgMJJzAeFOBmLwe58MEECGQGT0ECf
  HUMcBApFoNgyM5Ho4brkIUpfg3VS3e2yWNYIKsZwCAqgUP//Z
-EMAIL;TYPE=WORK:farah.ibrahim@jordanit.jo
+EMAIL;TYPE=WORK:farah.ibrahim@silverline.example
 TEL;TYPE=WORK,VOICE;X-EVOLUTION-E164=890110648,"+353":+353 89 011 0648
 LABEL;TYPE=WORK:39 Maple St\nAmman\n90449\nJordan
 END:VCARD

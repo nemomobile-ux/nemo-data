@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Checks the demo phone numbers: every contact number is in a range reserved for films and examples, and every number
+# Checks the demo phone numbers and addresses: every contact number is in a range reserved for films and examples, and every number
 # in commhistory-demo.json belongs to exactly one contact. Usage: check-numbers.py (from any directory)
 import json
 import os
@@ -39,6 +39,11 @@ for number, count in contacts.items():
 endings = [number[-7:] for number in contacts]
 if len(endings) != len(set(endings)):
     errors.append("two contact numbers end with the same 7 digits")
+
+# Mail and web addresses use the reserved .example domain (RFC 2606), never a real company
+for line in vcf.splitlines():
+    if line.startswith(("EMAIL", "URL")) and not re.search(r"\.example(/.*)?$", line):
+        errors.append(f"not a .example address: {line}")
 
 events = json.load(open(os.path.join(directory, "commhistory-demo.json"), encoding="utf-8"))
 for event in events:

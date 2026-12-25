@@ -30,7 +30,8 @@ already stays, so the script can run again.
 - `contacts`: imports the 30 contacts of `addressbook-demo.vcf` with `test-data.sh`. It installs
   `nemo-qml-plugin-contacts-qt6-tools` when missing.
   The phone numbers come from ranges reserved for films and examples (UK, US, Canada, Australia, Ireland, France,
-  Sweden); `check-numbers.py` checks them and the numbers in `commhistory-demo.json`.
+  Sweden); `check-numbers.py` checks them, the numbers in `commhistory-demo.json`, and that mail and web addresses use the
+  reserved `.example` domain.
 - `favorites`: marks Aisha Rahman, Mateo González, Oliver Smith and Yuki Tanaka as favorites with
   `demo-favorites.qml`; the contact list shows them at the top. Run it after `contacts`.
 - `messages`: imports the conversations and calls of `commhistory-demo.json` with the demo contacts
