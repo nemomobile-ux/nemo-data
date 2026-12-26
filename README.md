@@ -44,8 +44,8 @@ already stays, so the script can run again.
   `qml6` from `qt6-declarative-tools`, which the step installs when missing. An event with the same UID replaces the
   old one, so a second run in the same week adds nothing; a run in another week adds the events of that week.
   Calindori gets the events only when its calendar is empty. Close Calindori first.
-- `alarms`: adds four alarms to the clock with `demo-alarms.qml`: 6:30 on workdays, 7:45 every day, 14:15 once and a
-  disabled one at 9:30 on weekends. An alarm with the same time and days is not added again. They ring: remove them
+- `alarms`: replaces the alarms of the clock with four demo alarms (`demo-alarms.qml`): 6:30 on workdays, 7:45 every
+  day, 14:15 once and a disabled one at 9:30 on weekends. Earlier alarms are deleted. They ring: remove them
   with `qml6 demo-alarms.qml -- remove` as the user (`QT_QPA_PLATFORM=offscreen`).
 - `notifications`: posts a new message from Aisha Rahman, a missed call from Oliver Smith and the reminder of today's
   customer presentation, with the categories of commhistoryd and glacier-alarm-listener, so the lock screen and the

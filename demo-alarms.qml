@@ -1,5 +1,5 @@
-// Adds the demo alarms of the clock (timed): every day, once, on workdays, and a disabled one. An alarm with the same
-// time and days is not added again. "remove" as the last argument deletes the demo alarms instead.
+// Replaces the alarms of the clock (timed) with the demo alarms: every day, once, on workdays, and a disabled one.
+// "remove" as the last argument deletes only the demo alarms instead.
 // Run as the user: QT_QPA_PLATFORM=offscreen qml6 demo-alarms.qml -- add|remove
 import QtQuick
 import Nemo.Alarms
@@ -27,7 +27,6 @@ Instantiator {
             alarms.push(objectAt(i).alarm)
         }
         // A deleted alarm leaves the model at once: collect them first
-        const existing = alarms.map(key)
         if (remove) {
             for (const alarm of alarms) {
                 if (demoKeys.indexOf(key(alarm)) !== -1) {
@@ -36,11 +35,12 @@ Instantiator {
                 }
             }
         } else {
+            // Earlier alarms would be mixed into the demo list
+            for (const alarm of alarms) {
+                console.info("Deleting the earlier alarm", key(alarm))
+                alarm.deleteAlarm()
+            }
             for (const demo of demoAlarms) {
-                if (existing.indexOf(key(demo)) !== -1) {
-                    console.info("The alarm is there already:", key(demo))
-                    continue
-                }
                 const alarm = alarmsModel.createAlarm()
                 alarm.title = "Alarm"
                 alarm.hour = demo.hour
