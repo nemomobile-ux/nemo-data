@@ -14,6 +14,8 @@ steps=${*:-packages platform-apps contacts favorites messages calendar alarms no
 uid=$(id -u "$user") || exit 1
 home=$(getent passwd "$user" | cut -d: -f6)
 apps_repo=https://download.opensuse.org/repositories/devel:/NemoMobile:/sailfishos-apps/openSUSE_Tumbleweed/
+# The account of the phone messages and calls without a modem, as in commhistory-demo.json
+ring_account=/org/freedesktop/Telepathy/Account/ring/tel/account0
 failed=
 
 function as_user {
@@ -124,16 +126,20 @@ function messages {
     echo "calls: $(as_user commhistory-tool listcalls 2> /dev/null | grep -c "^[0-9]")"
 }
 
-# event DAY START END TITLE LOCATION LATITUDE LONGITUDE: DAY is "today" or days from the Monday of this week, so that the
-# week view shows events on every weekday
+# event DAY START END TITLE LOCATION LATITUDE LONGITUDE [ALARM]: DAY is "today" or days from the Monday of this week, so
+# that the week view shows events on every weekday; ALARM is the UTC time of a reminder, e.g. 20260110T080000Z
 function event {
     local day=today
+    local alarm=()
+    if [ -n "$8" ]; then
+        alarm=("BEGIN:VALARM" "ACTION:DISPLAY" "DESCRIPTION:$4" "TRIGGER;VALUE=DATE-TIME:$8" "END:VALARM")
+    fi
     if [ "$1" != today ]; then
         day="$(date -d "-$(($(date +%u) - 1)) days" +%F) +$1 days"
     fi
     day=$(date -d "$day" +%Y%m%d)
     printf '%s\r\n' "BEGIN:VEVENT" "UID:nemo-demo-$day-$2" "DTSTAMP:$(date -u +%Y%m%dT%H%M%SZ)" "SUMMARY:$4" \
-        "DTSTART:${day}T${2}00" "DTEND:${day}T${3}00" "LOCATION:$5" "GEO:$6;$7" "END:VEVENT"
+        "DTSTART:${day}T${2}00" "DTEND:${day}T${3}00" "LOCATION:$5" "GEO:$6;$7" "${alarm[@]}" "END:VEVENT"
 }
 
 # The events of this week in calendar-demo.ics. Calindori gets them when its calendar is empty, Glacier's calendar
@@ -191,35 +197,78 @@ function alarms {
         | grep -v alarmTriggers
 }
 
-# notify REPLACES_ID APP_NAME APP_ICON SUMMARY BODY CATEGORY MINUTES_AGO: posts a notification as the apps do and
-# prints its id. An id of an earlier run is replaced, so a second run does not add more.
-function notify {
-    local timestamp
-    timestamp=$(date -u -d "-$7 min" +%Y-%m-%dT%H:%M:%SZ)
+# qstring TEXT: TEXT as a QVariant in a QDataStream, in base64: an argument of a remote action of lipstick
+function qstring {
+    local length
+    length=$(printf %s "$1" | iconv -t UTF-16BE | wc -c)
+    {
+        printf '\x00\x00\x00\x0a\x00'
+        printf "$(printf '\\x%02x' $((length >> 24)) $((length >> 16 & 255)) $((length >> 8 & 255)) $((length & 255)))"
+        printf %s "$1" | iconv -t UTF-16BE
+    } | base64 -w0
+}
+
+# sms_notification REPLACES_ID NAME NUMBER PHOTO TEXT: the notification of a new SMS as messagesd of glacier-messages
+# posts it: the name and the photo of the contact, and a tap opens the conversation. Prints its id.
+function sms_notification {
+    local action
+    # AAAAAQAB is true: show the window
+    action="org.nemomobile.qmlmessages / org.nemomobile.qmlmessages startConversation $(qstring "$ring_account")"
+    action="$action $(qstring "$3") AAAAAQAB"
     as_user gdbus call --session --dest org.freedesktop.Notifications --object-path /org/freedesktop/Notifications \
-        --method org.freedesktop.Notifications.Notify "'$2'" "$1" "'$3'" "'$4'" "'$5'" "@as []" \
-        "{'category': <'$6'>, 'x-nemo-timestamp': <'$timestamp'>, 'x-nemo-item-count': <1>}" -- -1 \
+        --method org.freedesktop.Notifications.Notify "'Messages'" "$1" \
+        "'/usr/share/glacier-messages/glacier-messages.png'" "'$2'" "'$5'" "['default', '']" \
+        "{'image-path': <'$4'>, 'urgency': <byte 1>, 'x-nemo-display-on': <true>, 'x-nemo-priority': <120>, \
+'x-nemo-remote-action-default': <'$action'>, 'x-nemo-timestamp': <'$(date -u +%FT%TZ)'>}" -- -1 \
         | tr -dc "0-9 " | awk '{print $NF}'
 }
 
-# A new message, a missed call and a reminder of a calendar event, with the categories of commhistoryd and
-# glacier-alarm-listener. The ids go to a file for the next run; tapping them opens nothing.
+# A new SMS from Aisha Rahman, a missed call from Oliver Smith and the reminder of today's customer presentation, as
+# the apps post them: the name and the photo of the contact, and the tap actions of the apps (the conversation, the
+# call log, the calendar). commhistoryd and glacier-alarm-listener post their own notifications for the missed call
+# and the reminder. messagesd posts one only for an SMS from the modem, so the step posts it; its id goes to a file for
+# the next run.
 function notifications {
     local file=$home/.cache/nemo-demo/notifications.ids
-    local old=(0 0 0)
+    local text="See you at the stand-up on the Old Town Square"
+    local old=0 found=0 name number photo group trigger
+    install qt6-declarative-tools libcommhistory-qt6-tools
     if [ -f "$file" ]; then
-        read -r -a old < "$file"
+        read -r old _ < "$file"
     fi
     as_user mkdir -p "$(dirname "$file")"
+    while IFS="|" read -r name number photo; do
+        found=$((found + 1))
+        if [ "$name" = "Oliver Smith" ]; then
+            as_user commhistory-tool addcall "$ring_account" "$number" missed 2> /dev/null || failed="$failed call"
+            continue
+        fi
+        group=$(as_user commhistory-tool listgroups 2> /dev/null \
+            | sed -n "s/^Group \([0-9]*\) .*account0:$number\].*/\1/p" | head -1)
+        if [ -z "$group" ]; then
+            as_user commhistory-tool add -newgroup -sms -in -text "$text" "$ring_account" "$number" > /dev/null 2>&1
+        elif ! as_user commhistory-tool list -group "$group" 2> /dev/null | grep -qF "$text"; then
+            as_user commhistory-tool add -group "$group" -sms -in -text "$text" "$ring_account" "$number" 2> /dev/null
+        fi
+        sms_notification "$old" "$name" "$number" "$photo" "$text" > "$file"
+        chown "$user:" "$file"
+    done < <(as_user env QT_QPA_PLATFORM=offscreen QT_FORCE_STDERR_LOGGING=1 QT_MESSAGE_PATTERN=%{message} \
+        qml6 demo-contacts.qml -- "Aisha Rahman" "Oliver Smith" 2>&1 | grep "|")
+    if [ $found != 2 ]; then
+        echo "Run the contacts step first"
+        failed="$failed notifications"
+    fi
+
+    # mkcal drops an alarm less than about a minute ahead
+    trigger=$(date -u -d "+2 min" +%Y%m%dT%H%M00Z)
     {
-        notify "${old[0]}" Messages icon-lock-sms "Aisha Rahman" "See you at the stand-up on the Old Town Square" \
-            x-nemo.messaging.sms 3
-        notify "${old[1]}" "Missed calls" icon-lock-missed-call "Oliver Smith" "1 missed call" x-nemo.call.missed 25
-        notify "${old[2]}" Calendar calendar "Customer presentation" "18:00, Letná Park, Prague" \
-            x-nemo.calendar.reminder 1
-    } | tr "\n" " " > "$file"
-    chown "$user:" "$file"
-    echo "notifications: $(cat "$file")"
+        printf '%s\r\n' "BEGIN:VCALENDAR" "PRODID:-//Nemo Mobile//demo-phone//EN" "VERSION:2.0"
+        event today 1800 1930 "Customer presentation" "Letná Park\\, Prague" 50.0958 14.4200 "$trigger"
+        printf '%s\r\n' "END:VCALENDAR"
+    } > reminder-demo.ics
+    as_user env QT_QPA_PLATFORM=offscreen QT_FORCE_STDERR_LOGGING=1 qml6 import-ics.qml -- "$PWD/reminder-demo.ics" \
+        || failed="$failed reminder"
+    echo "The reminder comes at $(date -d "+2 min" +%H:%M)"
 }
 
 # Open tabs of the browser: nemomobile.net and three well-known sites. Added when nemomobile.net is not open yet.

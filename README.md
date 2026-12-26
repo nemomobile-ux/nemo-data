@@ -47,10 +47,14 @@ already stays, so the script can run again.
 - `alarms`: replaces the alarms of the clock with four demo alarms (`demo-alarms.qml`): 6:30 on workdays, 7:45 every
   day, 14:15 once and a disabled one at 9:30 on weekends. Earlier alarms are deleted. They ring: remove them
   with `qml6 demo-alarms.qml -- remove` as the user (`QT_QPA_PLATFORM=offscreen`).
-- `notifications`: posts a new message from Aisha Rahman, a missed call from Oliver Smith and the reminder of today's
-  customer presentation, with the categories of commhistoryd and glacier-alarm-listener, so the lock screen and the
-  notification area show them. They are only pictures: tapping them opens nothing. The ids are kept in
-  `~/.cache/nemo-demo/notifications.ids`; a second run replaces them. They stay until they are removed.
+- `notifications`: a new SMS from Aisha Rahman, a missed call from Oliver Smith and the reminder of today's customer
+  presentation, as the apps post them: the name and the photo of the contact, and the tap actions of the apps (the
+  conversation, the call log, the calendar). The missed call goes into the call history, and commhistoryd posts its
+  notification. The reminder is an alarm two minutes ahead on the event of the `calendar` step, and
+  glacier-alarm-listener shows it. messagesd of glacier-messages posts a notification only for an SMS from the modem,
+  so the step adds the message to the conversation and posts the notification as messagesd does; its id is kept in
+  `~/.cache/nemo-demo/notifications.ids`, and a second run replaces it. Each run adds one more missed call. Run it after
+  `contacts`: `demo-contacts.qml` finds the numbers and the photos of the two contacts.
 - `browser-tabs`: opens nemomobile.net, the Wikipedia article about Nemo Mobile, OpenStreetMap and kde.org as tabs of
   the browser, after the tabs that are open. Nothing is added when nemomobile.net is open already. Close the browser
   first.
